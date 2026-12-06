@@ -1,0 +1,59 @@
+.dialogs {
+    display: grid;
+    grid-template-columns: auto 1fr 10fr;
+    align-items: center;
+    gap: 12px;
+
+} 
+
+.profilePictures img {
+	width: 18px;
+	height: 18px;
+	border-radius: 10px;
+    margin: 0;
+}
+
+.dialogsItems {
+    padding: 0;
+    margin: 0;
+    color: white;
+}
+
+.dialogsItems a {
+    text-decoration: none;
+}
+
+.messages {
+    padding: 0;
+    margin: 0;
+}
+
+
+.dialog {
+  
+}
+   
+.dialogsItems .active {
+    color: gold;
+}
+
+.message {
+    color: white;
+}
+
+.messagesText {
+    width: 50%;
+    height: 50%;
+}
+
+.messagesTextArea {
+    border: 2px solid rgb(224, 20, 20);
+    border-radius: 33%;
+}
+
+.messagesTextButton {
+    background-color: aqua;
+    border: 1px solid black;
+    border-radius: 40%;
+    margin: 5px;
+}

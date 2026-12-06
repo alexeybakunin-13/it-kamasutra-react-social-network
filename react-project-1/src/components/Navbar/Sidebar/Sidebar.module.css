@@ -1,0 +1,32 @@
+.sideBar {
+    grid-area: s;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background-color: yellowgreen;
+}
+
+.nameOfSidebar {
+    padding: 10px;
+    color: white;
+}
+
+.friendsList {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 12px;
+}
+
+.friendsListPictures img {
+	width: 18px;
+	height: 18px;
+	border-radius: 10px;
+    /*display: block;*/
+    margin: 0;
+}
+
+.friendsListName {
+    padding: 0;
+    margin: 0;
+}
