@@ -7,34 +7,29 @@ const SidebarContainer = () => {
 
     return (
 
-        <StoreContext.Consumer> {
+        <StoreContext.Consumer>{(store) => {
 
-            (store) => {
+            const state = store.getState()
 
-                const state = store.getState()
+            const pictures = state?.dialogsPage?.dialogsProfilePictures || []
 
-                const pictures = state?.dialogsPage?.dialogsProfilePictures || []
+            const dialogs = state?.dialogsPage?.dialogs || []
 
-                const dialogs = state?.dialogsPage?.dialogs || []
+            //let sidebarPictureElemens = pictures
+            //    .map(f => <FriendsPicturesList friendsPicturesList={f.picture}/>)
 
-                //let sidebarPictureElemens = pictures
-                //    .map(f => <FriendsPicturesList friendsPicturesList={f.picture}/>)
+            //let sidebarNameElemens  = dialogs
+            //    .map(n => <FriendsNameList friendsNameList={n.name}/>)
 
-                //let sidebarNameElemens  = dialogs
-                //    .map(n => <FriendsNameList friendsNameList={n.name}/>)
+            return (
+                <Sidebar 
+                    pictures = {pictures}
+                    dialogs = {dialogs}
+                
+                />
+            )
 
-                return (
-                    <Sidebar 
-                        pictures = {pictures}
-                        dialogs = {dialogs}
-                    
-                    />
-                )
-    
-            }
-        }
-
-        </StoreContext.Consumer>
+        }}</StoreContext.Consumer>
     )
 }
 

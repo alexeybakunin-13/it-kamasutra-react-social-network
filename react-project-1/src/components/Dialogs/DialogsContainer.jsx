@@ -18,32 +18,27 @@ const DialogsContainer = () => {
         
     return (
 
-        <StoreContext.Consumer> {
+        <StoreContext.Consumer>{(store) => {
 
-            (store) => {
+            //let state = store.getState().dialogsPage
 
-                //let state = store.getState().dialogsPage
-
-                let onSendMessageClick = () => {
-                    store.dispatch(sendMessageCreator())
-                }
-
-                let onNewMessageChange = (body) => {
-                    store.dispatch(updateNewMessageBodyCreator(body))
-                }
-
-                return (
-                
-                    <Dialogs 
-                        updateNewMessageBody={onNewMessageChange} 
-                        sendMessage={onSendMessageClick} 
-                        dialogsPage={store.getState().dialogsPage}
-                    />
-                )
+            let onSendMessageClick = () => {
+                store.dispatch(sendMessageCreator())
             }
-        }
 
-        </StoreContext.Consumer>
+            let onNewMessageChange = (body) => {
+                store.dispatch(updateNewMessageBodyCreator(body))
+            }
+
+            return (
+            
+                <Dialogs 
+                    updateNewMessageBody={onNewMessageChange} 
+                    sendMessage={onSendMessageClick} 
+                    dialogsPage={store.getState().dialogsPage}
+                />
+            )
+        }}</StoreContext.Consumer>
     )
 }
 
