@@ -1,8 +1,9 @@
-import { sendMessageCreator, updateNewMessageBodyCreator } from '../../redux/dialogs-reducer';
-import StoreContext from '../../StoreContext';
 import Dialogs from './Dialogs';
+import { sendMessageCreator, updateNewMessageBodyCreator } from '../../redux/dialogs-reducer';
+import { connect } from 'react-redux';
 
-const DialogsContainer = () => {   
+
+//const DialogsContainer = () => {   
 
     /*
     let state = props.store.getState().dialogsPage
@@ -15,7 +16,7 @@ const DialogsContainer = () => {
         props.store.dispatch(updateNewMessageBodyCreator(body))
     }
     */
-        
+/*        
     return (
 
         <StoreContext.Consumer>{(store) => {
@@ -41,5 +42,28 @@ const DialogsContainer = () => {
         }}</StoreContext.Consumer>
     )
 }
+*/
+
+let mapStateToProps = (state) => {
+    return {
+        dialogsPage: state.dialogsPage
+    }
+ }
+
+let mapDispatchToProps = (dispatch) => {
+    return {
+        updateNewMessageBody: (body) => {
+            dispatch(updateNewMessageBodyCreator(body))
+        }, 
+
+        sendMessage: () => {
+            dispatch(sendMessageCreator())
+        }
+    }
+ }
+
+
+const DialogsContainer = connect(mapStateToProps, mapDispatchToProps) (Dialogs) 
+
 
 export default DialogsContainer

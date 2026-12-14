@@ -1,8 +1,7 @@
-import React from 'react';
-import StoreContext from '../../../StoreContext';
 import Sidebar from './Sidebar';
+import { connect } from 'react-redux';
 
-
+/*
 const SidebarContainer = () => {
 
     return (
@@ -32,5 +31,17 @@ const SidebarContainer = () => {
         }}</StoreContext.Consumer>
     )
 }
+*/
+
+let mapStateToProps = (state) => {
+    return {
+        pictures: state?.dialogsPage?.dialogsProfilePictures || [],
+        dialogs: state?.dialogsPage?.dialogs || []
+    }
+}
+
+
+const SidebarContainer = connect(mapStateToProps) (Sidebar)
+
 
 export default SidebarContainer

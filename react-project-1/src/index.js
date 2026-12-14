@@ -1,13 +1,10 @@
-//import * as serviceWorker from './serviceWorker';
 import store from './redux/redux-store';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
-import StoreContext from './StoreContext';
-//import * as serviceWorker from './serviceWorker';
-
+import { Provider } from 'react-redux';
 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
@@ -17,7 +14,7 @@ let renderEntireTree = (state) => {
     root.render(
         <React.StrictMode>
 
-            <StoreContext.Provider value={store}>
+            <Provider store={store}>
 
                 <App 
                     //state={state} 
@@ -25,7 +22,7 @@ let renderEntireTree = (state) => {
                     //store={store} 
                 />
 
-            </StoreContext.Provider>
+            </Provider>
 
         </React.StrictMode>
     );
@@ -33,11 +30,12 @@ let renderEntireTree = (state) => {
 
 
 renderEntireTree(store.getState())
-
+/*
 store.subscribe( () => {
     let state = store.getState()
     renderEntireTree(state)
 })
+*/
 
 // If you want to start measuring performance in your app, pass a function
 // to log results (for example: reportWebVitals(console.log))
