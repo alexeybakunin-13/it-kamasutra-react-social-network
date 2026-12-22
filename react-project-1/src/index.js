@@ -9,33 +9,20 @@ import { Provider } from 'react-redux';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
-let renderEntireTree = (state) => {
+root.render(
+    <React.StrictMode>
 
-    root.render(
-        <React.StrictMode>
+        <Provider store={store}>
 
-            <Provider store={store}>
+            <App />
 
-                <App 
-                    //state={state} 
-                    //dispatch={store.dispatch.bind(store)}
-                    //store={store} 
-                />
+        </Provider>
 
-            </Provider>
-
-        </React.StrictMode>
-    );
-}
+    </React.StrictMode>
+);
 
 
-renderEntireTree(store.getState())
-/*
-store.subscribe( () => {
-    let state = store.getState()
-    renderEntireTree(state)
-})
-*/
+
 
 // If you want to start measuring performance in your app, pass a function
 // to log results (for example: reportWebVitals(console.log))

@@ -47,32 +47,38 @@ let initialState = {
 
 const dialogsReducer = (state = initialState, action) => {
 
+    let stateCopy = {
+        ...state,
+        messages: [...state.messages]
+    }
+  
+
     switch (action.type) {
 
         case UPDATE_NEW_MESSAGE_BODY:
 
-            //state.newMessageBody = action.body
-            //return state
+            stateCopy.newMessageBody = action.body
+            return stateCopy
+            
 
-            return {
-                ...state,
-                newMessageBody: action.body
-            }
+            //return {
+            //    ...state,
+            //    newMessageBody: action.body
+            //}
 
         case SEND_MESSAGE:
 
+            let body = stateCopy.newMessageBody
+            stateCopy.newMessageBody = ''
+            stateCopy.messages.push({id: 7, message: body})
+            return stateCopy
+
             //let body = state.newMessageBody
-            //state.newMessageBody = ''
-            //state.messages.push({id: 6, message: body})
-            //return state
-
-            let body = state.newMessageBody
-
-            return {
-                ...state,
-                newMessageBody: "",
-                messages: [...state.messages, { id: 5, message: body }]
-            }
+            //return {
+            //    ...state,
+            //    newMessageBody: "",
+            //    messages: [...state.messages, { id: 5, message: body }]
+            //}
 
         default:
             
